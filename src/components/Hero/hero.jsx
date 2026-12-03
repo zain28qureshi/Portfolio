@@ -23,7 +23,15 @@ const Hero = () => {
         </div>
    <div className={styles.heroimage}>
          <div className={styles.imagewrap}>
-          <img src={me5} alt="hero" className={styles.heroimg} />
+          <img
+  src={me5}
+  alt="Muhammad Zain Qureshi"
+  className={styles.heroimg}
+  width="1000"
+  height="1000"
+  loading="eager"
+  fetchPriority="high"
+/>
           <div className={`${styles.chip} ${styles.chip1}`}>
             <i className={styles.chipDot} />
            Augmented Reality
