@@ -1,0 +1,269 @@
+.hero{
+    display: flex;
+    width: 100%;
+    height: 600px;
+}
+/* text */
+.herocontentarea{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    text-align: left;
+    justify-content: center;
+}
+.herocontent{
+    margin: 10% 0 0 20%;
+}
+.herotext1{
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(175, 93, 0);
+}
+.herotext2{
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(175, 93, 0);
+}
+.description{
+    font-size: 18px;
+    color: #333;
+}
+.buttons{
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn1,
+.btn2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3.5% 10%;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+.btn1 {
+  color: var(--peach);
+  background: var(--grad);
+  border: none;
+  box-shadow: 0 12px 26px rgba(229, 48, 27, 0.3);
+}
+.btn1 span {
+  transition: transform 0.25s;
+}
+.btn1:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(229, 48, 27, 0.4);
+}
+.btn1:hover span {
+  transform: translateX(4px);
+}
+.btn2 {
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.btn2:hover {
+  background: var(--ink);
+  color: var(--peach);
+  transform: translateY(-3px);
+}
+/* image */
+.heroimage {
+  width: 50%;
+  min-width: 0;        /* lets the flex column shrink below its content size */
+  text-align: right;
+  z-index: -1;
+}
+/* .heroimg{
+    width: 540px;  
+    object-fit: cover;
+} */
+.chip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(27, 11, 6, 0.16);
+  animation: float 5s ease-in-out infinite;
+}
+.chipDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.chip1 {
+  top: 32%;
+  left: 3%;
+}
+.chip2 {
+  bottom: 12%;
+  left: 5%;
+  animation-delay: 1.2s;
+}
+.chip3 {
+  top: 46%;
+  right: 3%;
+  animation-delay: 2.4s;
+}
+
+.imagewrap {
+  position: relative;
+  display: inline-block;
+  width: min(540px, 100%);   /* never wider than the column */
+  vertical-align: bottom;
+}
+.heroimg {
+  display: block;
+  width: 100%;               /* follows the wrapper, not a fixed 540px */
+  height: auto;
+  object-fit: cover;
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 58% 42% 55% 45% / 52% 58% 42% 48%;
+  }
+  50% {
+    border-radius: 44% 56% 42% 58% / 58% 44% 56% 42%;
+  }
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media(max-width: 800px){
+  /* .heroimg{
+    width: 400px;  
+    object-fit: cover;
+} */
+.herocontent{
+    margin: 0px 0 50px 15%;
+}
+.chip {
+    font-size: 0.72rem;
+    padding: 8px 12px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  .chipDot {
+    width: 7px;
+    height: 7px;
+  }
+  .imagewrap {
+    width: min(400px, 100%);
+  }
+}
+@media (max-width: 635px) {
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 635px) {
+  /* image */
+  .hero {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  .heroimage {
+    width: 100%;      
+    text-align: right;  
+  }
+
+  .heroimg {
+    width: 400px;
+    max-width: 100%;    
+    display: inline-block;
+  }
+  .herocontent{
+    margin: 0px 0 0 10%;
+}
+.herocontentarea{
+  width:80%;
+}
+.imagewrap {
+    width: min(400px, 100%);
+  }
+}
+@media (max-width: 460px) {
+  /* image */
+  .hero {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  .heroimage {
+    width: 100%;      
+    text-align: right;  
+  }
+
+  .heroimg {
+    width: 350px;
+    max-width: 100%;    
+    display: inline-block;
+  }
+  .herocontent{
+    margin: 0px 0 0 10%;
+}
+.herocontentarea{
+  width:80%;
+}
+.chip {
+    font-size: 0.64rem;
+    padding: 6px 10px;
+  }
+.imagewrap {
+    width: min(350px, 100%);
+  }
+}

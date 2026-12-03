@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --orange: rgb(175, 93, 0);
+  --red: #c45f00;
+  --deep: #b3200c;
+  --ink: #3a1e04;
+  --muted: #6b5a53;
+  --peach: #fff1e4;
+  --grad: linear-gradient(120deg, #fdbf6e 0%, rgb(199, 119, 28) 100%);
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}

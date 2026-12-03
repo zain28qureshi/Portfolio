@@ -1,0 +1,133 @@
+.card {
+    position: relative;      /* added: anchors the stretched link */
+  cursor: pointer;         /* added */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid rgba(27, 11, 6, 0.08);
+  box-shadow: 0 10px 30px rgba(27, 11, 6, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Live / GitHub buttons stay clickable above the stretched link */
+.links a {
+  position: relative;
+  z-index: 2;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px rgba(229, 48, 27, 0.16);
+}
+
+/* screenshot */
+.imageWrap {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--peach);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s ease;
+}
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+/* text */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 20px 22px 24px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: var(--deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.tags li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* buttons */
+.links {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.live,
+.code {
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+.live {
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 8px 18px rgba(229, 48, 27, 0.25);
+}
+.live:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(229, 48, 27, 0.35);
+}
+.code {
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.code:hover {
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-2px);
+}
