@@ -74,14 +74,9 @@
 /* image */
 .heroimage {
   width: 50%;
-  min-width: 0;        /* lets the flex column shrink below its content size */
+  min-width: 0;        
   text-align: right;
-  z-index: -1;
 }
-/* .heroimg{
-    width: 540px;  
-    object-fit: cover;
-} */
 .chip {
   position: absolute;
   z-index: 3;
